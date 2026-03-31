@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   ECOSWAP — GLOBAL THEME
+   Dark mode: <html class="dark"> toggled by NavbarUserMenu + ThemeProvider
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Variables ───────────────────────────────────────────────────────────*/
+:root {
+  --bg:            #faf6f0;
+  --bg2:           #f3f4f6;
+  --card:          #ffffff;
+  --hover:         #f3f4f6;
+  --border:        #e5e7eb;
+  --border-sub:    #f3f4f6;
+  --text:          #111827;
+  --text2:         #374151;
+  --muted:         #6b7280;
+  --muted2:        #9ca3af;
+  --brand:         #16a34a;
+  --brand-dk:      #166534;
+  --brand-bg:      #f0fdf4;
+  --brand-border:  #bbf7d0;
+  --input-bg:      #f9fafb;
+  --input-border:  #e5e7eb;
+  --skeleton:      #f3f4f6;
+  --skeleton2:     #e5e7eb;
+  --shadow:        rgba(0,0,0,.06);
+  --shadow-md:     rgba(0,0,0,.10);
+  --shadow-lg:     rgba(0,0,0,.15);
+   /* Section tinted backgrounds */
+  --section-green:         rgba(22, 163, 74, .08);
+  --section-green-border:  rgba(22, 163, 74, .18);
+  --section-amber:         rgba(245, 158, 11, .08);
+  --section-amber-border:  rgba(245, 158, 11, .18);
+  --section-yellow:        rgba(234, 179,  8, .08);
+  --section-yellow-border: rgba(234, 179,  8, .18);
+  --section-rose:          rgba(244,  63, 94, .08);
+  --section-rose-border:   rgba(244,  63, 94, .18);
+  /* Status chip colors */
+  --status-available-bg:     #f0fdf4;
+  --status-available-text:   #15803d;
+  --status-available-border: #bbf7d0;
+  --status-wanted-bg:        #fffbeb;
+  --status-wanted-text:      #b45309;
+  --status-wanted-border:    #fde68a;
+  --status-traded-bg:        #f3f4f6;
+  --status-traded-text:      #6b7280;
+  --status-traded-border:    #e5e7eb;
+
+  /* Skeleton shimmer */
+  --skeleton: #e5e7eb;
+}
+
+html.dark {
+  --bg:            #0c0e14;
+  --bg2:           #13161f;
+  --card:          #171a24;
+  --hover:         #1e2230;
+  --border:        #2a2f45;
+  --border-sub:    #1e2230;
+  --text:          #f1f5f9;
+  --text2:         #cbd5e1;
+  --muted:         #64748b;
+  --muted2:        #475569;
+  --brand:         #22c55e;
+  --brand-dk:      #16a34a;
+  --brand-bg:      #052e16;
+  --brand-border:  #166534;
+  --input-bg:      #1e2230;
+  --input-border:  #2a2f45;
+  --skeleton:      #1e2230;
+  --skeleton2:     #2a2f45;
+  --shadow:        rgba(0,0,0,.35);
+  --shadow-md:     rgba(0,0,0,.5);
+  --shadow-lg:     rgba(0,0,0,.65);
+   /* Section backgrounds — brighter rgba so they're visible on dark bg */
+  --section-green:         rgba(22, 163, 74, .14);
+  --section-green-border:  rgba(22, 163, 74, .25);
+  --section-amber:         rgba(245, 158, 11, .14);
+  --section-amber-border:  rgba(245, 158, 11, .25);
+  --section-yellow:        rgba(234, 179,  8, .14);
+  --section-yellow-border: rgba(234, 179,  8, .25);
+  --section-rose:          rgba(244,  63, 94, .14);
+  --section-rose-border:   rgba(244,  63, 94, .25);
+
+  /* Status chip colors — adapted for dark backgrounds */
+  --status-available-bg:     rgba(22, 163, 74, .15);
+  --status-available-text:   #4ade80;
+  --status-available-border: rgba(22, 163, 74, .3);
+  --status-wanted-bg:        rgba(245, 158, 11, .15);
+  --status-wanted-text:      #fbbf24;
+  --status-wanted-border:    rgba(245, 158, 11, .3);
+  --status-traded-bg:        rgba(107, 114, 128, .15);
+  --status-traded-text:      #9ca3af;
+  --status-traded-border:    rgba(107, 114, 128, .3);
+
+  /* Skeleton shimmer — lighter on dark */
+  --skeleton: #374151;
+}
+
+/* ── Base reset ──────────────────────────────────────────────────────────────*/
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Apply theme to html+body+next wrapper — covers the whole page */
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+#__next, [data-nextjs-scroll-focus-boundary] {
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+/* ── Smooth colour transitions — skips transforms so animations stay snappy ──*/
+*, *::before, *::after {
+  transition:
+    background-color 0.22s ease,
+    border-color     0.22s ease,
+    color            0.15s ease,
+    box-shadow       0.22s ease;
+}
+/* Never transition these */
+svg, img, video, canvas,
+[class*="animate-"],
+button:active { transition: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DARK MODE OVERRIDES
+   ─────────────────────────────────────────────────────────────────────────────
+   Inline styles ALWAYS beat external CSS selectors so we use a high-specificity
+   trick: target the exact inline values set by hardcoded hex colours.
+   These rules use !important + html.dark ancestor to win over inline styles.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* White / near-white backgrounds → card colour */
+html.dark div[style*="background: white"],
+html.dark div[style*="background:white"],
+html.dark div[style*="background: #ffffff"],
+html.dark div[style*="background: #fff"],
+html.dark div[style*="background-color: white"],
+html.dark div[style*="background-color: #ffffff"],
+html.dark section[style*="background: white"],
+html.dark header[style*="background: white"],
+html.dark nav[style*="background: white"],
+html.dark aside[style*="background: white"],
+html.dark main[style*="background: white"] {
+  background: var(--card) !important;
+}
+
+/* Light grey backgrounds → hover shade */
+html.dark div[style*="background: #f3f4f6"],
+html.dark div[style*="background: #f9fafb"],
+html.dark div[style*="background: #faf6f0"],
+html.dark div[style*="background: #f0f0f0"],
+html.dark div[style*="background:#f3f4f6"],
+html.dark div[style*="background:#f9fafb"],
+html.dark div[style*="background:#faf6f0"] {
+  background: var(--hover) !important;
+}
+
+/* Dark text colours → light */
+html.dark [style*="color: #111827"],
+html.dark [style*="color: #0f172a"],
+html.dark [style*="color: #1e293b"] { color: var(--text)  !important; }
+
+html.dark [style*="color: #374151"],
+html.dark [style*="color: #1f2937"],
+html.dark [style*="color: #4b5563"] { color: var(--text2) !important; }
+
+html.dark [style*="color: #6b7280"],
+html.dark [style*="color: #9ca3af"],
+html.dark [style*="color: #d1d5db"] { color: var(--muted) !important; }
+
+/* Light borders → dark border */
+html.dark [style*="border: 1px solid #e5e7eb"],
+html.dark [style*="border: 1px solid #f3f4f6"],
+html.dark [style*="border: 1.5px solid #e5e7eb"],
+html.dark [style*="border-bottom: 1px solid #e5e7eb"],
+html.dark [style*="border-top: 1px solid #e5e7eb"],
+html.dark [style*="borderColor: #e5e7eb"] {
+  border-color: var(--border) !important;
+}
+
+/* Subtle rgba shadows on dark */
+html.dark [style*="box-shadow: 0 2px 8px rgba(0,0,0,.05)"],
+html.dark [style*="box-shadow: 0 1px 4px rgba(0,0,0,.04)"],
+html.dark [style*="boxShadow: 0 2px 8px rgba(0,0,0,.05)"] {
+  box-shadow: 0 2px 12px rgba(0,0,0,.4) !important;
+}
+
+/* ── Tailwind class overrides ─────────────────────────────────────────────── */
+html.dark .bg-white        { background-color: var(--card)  !important; }
+html.dark .bg-gray-50      { background-color: var(--bg2)   !important; }
+html.dark .bg-gray-100     { background-color: var(--hover) !important; }
+html.dark .bg-gray-200     { background-color: var(--hover) !important; }
+html.dark .text-gray-900   { color: var(--text)   !important; }
+html.dark .text-gray-800   { color: var(--text)   !important; }
+html.dark .text-gray-700   { color: var(--text2)  !important; }
+html.dark .text-gray-600   { color: var(--text2)  !important; }
+html.dark .text-gray-500   { color: var(--muted)  !important; }
+html.dark .text-gray-400   { color: var(--muted2) !important; }
+html.dark .border-gray-200 { border-color: var(--border) !important; }
+html.dark .border-gray-100 { border-color: var(--border-sub) !important; }
+html.dark .divide-gray-200 > * + * { border-color: var(--border) !important; }
+
+/* ── Utilities ───────────────────────────────────────────────────────────────*/
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes shimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton2) 50%, var(--skeleton) 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.6s ease infinite;
+}
+
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes dropIn  { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp  { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse   { 0%,100% { transform:scale(1); } 50% { transform:scale(1.15); } }
+/* ── Global card image hover zoom ────────────────────────────────────────────*/
+/* Any img inside an element with overflow:hidden that's inside a link/card */
+a .ic-img, a .cr-img, a .ip-sim-photo,
+.id-mini-img img, .id-sim-img img,
+.oc-link img, .pf-listings-grid a img {
+  transition: transform .35s ease;
+}
+a:hover .ic-img,
+a:hover .cr-img,
+a:hover .ip-sim-photo,
+.id-mini-card-link:hover .id-mini-img img,
+.id-sim-link:hover .id-sim-img img {
+  transform: scale(1.07);
+}
