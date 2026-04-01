@@ -16,7 +16,7 @@ if (!supabaseURL || !supabaseAnonKey) {
  * DNS resolution 8–10 times over 4–5 seconds, flooding the console.
  * With a 3 s timeout each attempt fails fast and cleanly.
  */
-function fetchWithTimeout(timeoutMs = 3000): typeof fetch {
+function fetchWithTimeout(timeoutMs = 15000): typeof fetch {
   return (input, init) => {
     const ctrl = new AbortController();
     const id   = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -35,7 +35,7 @@ export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient(supabaseURL, supabaseAnonKey, {
-    global: { fetch: fetchWithTimeout(3000) },
+    global: { fetch: fetchWithTimeout(15000) },
     cookies: {
       getAll() {
         return cookieStore.getAll();

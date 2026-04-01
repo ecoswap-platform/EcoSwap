@@ -47,12 +47,22 @@ function initProfile(): UserProfile | null {
   return cached?.full_name ? cached : null;
 }
 
-// Paths a charity account is allowed on without being redirected to dashboard
-const CHARITY_ALLOWED_PATHS = [
+// Paths an ACTIVE charity can visit freely
+const CHARITY_ACTIVE_ALLOWED = [
   "/charity", "/donations", "/messages", "/notifications",
   "/login", "/signup", "/about", "/contact", "/privacy",
   "/terms", "/safety", "/how-it-works", "/search", "/users",
-  "/items",  // allow browsing items (just not listing/swapping)
+  "/items",
+];
+
+// Paths a PENDING / REJECTED charity is strictly limited to
+// Everything else must redirect to /charity/pending
+const CHARITY_PENDING_ALLOWED = [
+  "/charity/pending",
+  "/charity/register",
+  "/login",
+  "/signup",
+  "/logout",
 ];
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
@@ -94,19 +104,31 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
               }
             } catch {}
 
-            // Charity redirect guard — if they land on a non-charity page
-            const allowed = CHARITY_ALLOWED_PATHS.some(p => pathname?.startsWith(p));
-            if (!allowed) {
-              const st  = fresh.charity_status;
-              const act = fresh.charity_active;
-              if (st === "ACTIVE" && act) {
+            // Charity access guard — strictly enforces approval status on every page load
+            const st  = fresh.charity_status;
+            const act = fresh.charity_active;
+
+            if (st === "ACTIVE" && act) {
+              // Approved charity — only redirect if on a page that's NOT in their allowed list
+              const onAllowed = CHARITY_ACTIVE_ALLOWED.some(p => pathname?.startsWith(p));
+              if (!onAllowed) {
                 router.replace("/charity/dashboard");
-              } else if (st === "FROZEN" || (st === "ACTIVE" && !act)) {
-                router.replace("/charity/pending?reason=frozen");
-              } else {
-                router.replace("/charity/pending");
+                return;
               }
-              return;
+            } else {
+              // PENDING / REJECTED / FROZEN — strictly only allowed on pending/auth pages
+              const onPending = CHARITY_PENDING_ALLOWED.some(p =>
+                pathname === p || pathname?.startsWith(p + "/")
+              );
+              if (!onPending) {
+                // Redirect to pending — this covers the "refresh on home page" bug
+                if (st === "FROZEN" || (st === "ACTIVE" && !act)) {
+                  router.replace("/charity/pending?reason=frozen");
+                } else {
+                  router.replace("/charity/pending");
+                }
+                return;
+              }
             }
           }
 

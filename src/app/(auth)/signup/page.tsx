@@ -337,7 +337,7 @@ function SignupPageInner() {
                 </p>
                 <p style={{ textAlign:"center", fontSize:"13px", color:"var(--muted)", margin:0 }}>
                   Already have an account?{" "}
-                  <Link href="/login" style={{ color:"var(--brand)", fontWeight:700, textDecoration:"none" }}>Sign in \u2192</Link>
+                  <Link href="/login" style={{ color:"var(--brand)", fontWeight:700, textDecoration:"none" }}>Sign in →</Link>
                 </p>
               </form>
             </>
@@ -347,7 +347,7 @@ function SignupPageInner() {
           {isCharity && (
             <>
               <div style={{ padding:"11px 14px", borderRadius:"12px", background:"#fffbeb", border:"1px solid #fde68a", fontSize:"12px", color:"#92400e", fontWeight:600, marginBottom:"14px", lineHeight:1.5 }}>
-                \u26A0\uFE0F Charity accounts require <strong>admin approval</strong> before accessing EcoSwap. You&apos;ll be notified by email once reviewed.
+                ⚠️ Charity accounts require <strong>admin approval</strong> before accessing EcoSwap. You&apos;ll be notified by email once reviewed.
               </div>
 
               {charityError && (
@@ -416,7 +416,7 @@ function SignupPageInner() {
 
                 <p style={{ textAlign:"center", fontSize:"12px", color:"var(--muted)", margin:0 }}>
                   Already registered?{" "}
-                  <Link href="/login" style={{ color:"var(--brand)", fontWeight:700, textDecoration:"none" }}>Sign in \u2192</Link>
+                  <Link href="/login" style={{ color:"var(--brand)", fontWeight:700, textDecoration:"none" }}>Sign in →</Link>
                 </p>
               </form>
             </>
